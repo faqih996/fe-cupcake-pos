@@ -41,6 +41,16 @@ const menuItems = ref([
         icon: "pi pi-box",
         to: "/products",
       },
+      {
+        label: "Customers",
+        icon: "pi pi-users",
+        to: "/customers",
+      },
+      {
+        label: "Transactions",
+        icon: "pi pi-receipt",
+        to: "/transactions",
+      },
     ],
   },
 ]);
