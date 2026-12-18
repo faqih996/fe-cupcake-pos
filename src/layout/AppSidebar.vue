@@ -36,6 +36,11 @@ const menuItems = ref([
         icon: "pi pi-tags",
         to: "/product-categories",
       },
+      {
+        label: "Products",
+        icon: "pi pi-box",
+        to: "/products",
+      },
     ],
   },
 ]);
@@ -70,9 +75,13 @@ const menuItems = ref([
             :key="j"
             class="flex items-center gap-3 px-4 py-2.5 rounded-lg transition-colors duration-200"
             :class="[
-              route.path == item.to
-                ? 'bg-surface-100 text-primary-600 font-extrabold'
-                : 'text-surface-900 hover:bg-surface-100',
+              item.to === '/'
+                ? route.path === '/'
+                  ? 'bg-surface-100 text-primary-600 font-extrabold'
+                  : 'text-surface-900 hover:bg-surface-100'
+                : route.path.startsWith(item.to)
+                  ? 'bg-surface-100 text-primary-600 font-extrabold'
+                  : 'text-surface-900 hover:bg-surface-100',
             ]"
           >
             <i :class="[item.icon, 'text-lg']"></i>
