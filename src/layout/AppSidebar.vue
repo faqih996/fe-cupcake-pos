@@ -1,7 +1,6 @@
 <script setup>
+import router from "@/router";
 import { useAuthStore } from "@/stores/auth.store";
-import { item } from "@primeuix/themes/aura/breadcrumb";
-import { label } from "@primeuix/themes/aura/metergroup";
 import { Button, Dialog } from "primevue";
 import { ref } from "vue";
 import { useRoute } from "vue-router";
@@ -26,6 +25,16 @@ const menuItems = ref([
         label: "Dashboard",
         icon: "pi pi-th-large",
         to: "/",
+      },
+    ],
+  },
+  {
+    label: "Management",
+    items: [
+      {
+        label: "Product Categories",
+        icon: "pi pi-tags",
+        to: "/product-categories",
       },
     ],
   },
@@ -58,11 +67,11 @@ const menuItems = ref([
           <router-link
             v-for="(item, j) in section.items"
             :to="item.to"
-            :key="index"
+            :key="j"
             class="flex items-center gap-3 px-4 py-2.5 rounded-lg transition-colors duration-200"
             :class="[
               route.path == item.to
-                ? 'bg-surface-100 text-primary-600 font-bold'
+                ? 'bg-surface-100 text-primary-600 font-extrabold'
                 : 'text-surface-900 hover:bg-surface-100',
             ]"
           >

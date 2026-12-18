@@ -1,6 +1,8 @@
 import AppLayout from "@/layout/AppLayout.vue";
 import Login from "@/pages/auth/login.vue";
 import Dashboard from "@/pages/dashboard.vue";
+import CategoryForm from "@/pages/product-categories/CategoryForm.vue";
+import CategoryList from "@/pages/product-categories/CategoryList.vue";
 import { useAuthStore } from "@/stores/auth.store";
 import { createRouter, createWebHistory } from "vue-router";
 
@@ -22,6 +24,21 @@ const router = createRouter({
           path: "",
           name: "dashboard",
           component: Dashboard,
+        },
+        {
+          path: "/product-categories",
+          name: "product-categories",
+          component: CategoryList,
+        },
+        {
+          path: "/product-categories/create",
+          name: "product-categories-create",
+          component: CategoryForm,
+        },
+        {
+          path: "/product-categories/:id/edit",
+          name: "product-categories-edit",
+          component: CategoryForm,
         },
       ],
     },
