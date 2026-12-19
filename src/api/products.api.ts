@@ -18,6 +18,16 @@ export const getProducts = (params: {
   });
 };
 
+export const getProductsOptions = (params: {
+  search?: string;
+  limit?: number;
+  product_category_id?: number;
+}) => {
+  return api.get("/products/options", {
+    params: params,
+  });
+};
+
 export const getProductOptions = (params?: { search?: string }) =>
   api.get("/products/options", {
     params: params,

@@ -11,6 +11,7 @@ import TransactionDetail from "@/pages/transactions/TransactionDetail.vue";
 import TransactionList from "@/pages/transactions/TransactionList.vue";
 import { useAuthStore } from "@/stores/auth.store";
 import { createRouter, createWebHistory } from "vue-router";
+import POSView from "@/pages/pos/POSView.vue";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -85,6 +86,11 @@ const router = createRouter({
           path: "/transactions/:id",
           name: "transactions-detail",
           component: TransactionDetail,
+        },
+        {
+          path: "/pos",
+          name: "pos",
+          component: POSView,
         },
       ],
     },

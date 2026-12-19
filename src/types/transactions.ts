@@ -26,3 +26,8 @@ export interface Transaction {
   customer?: Customer | null;
   items?: TransactionItem[];
 }
+
+export interface CartItem {
+  product: Product;
+  quantity: number;
+}

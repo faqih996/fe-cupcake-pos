@@ -26,6 +26,11 @@ const menuItems = ref([
         icon: "pi pi-th-large",
         to: "/",
       },
+      {
+        label: "POS",
+        icon: "pi pi-shopping-cart",
+        to: "/pos",
+      },
     ],
   },
   {
