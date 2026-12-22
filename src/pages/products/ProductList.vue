@@ -18,6 +18,9 @@ import {
   useToast,
 } from "primevue";
 import { computed, onMounted, ref } from "vue";
+import { usePermission } from "@/composables/usePermission";
+
+const { can } = usePermission();
 
 const productStore = useProductStore();
 const { fetch, setLimit, setPage, setCategory } = productStore;
@@ -35,7 +38,10 @@ const {
 const categories = ref<ProductCategory[]>([]);
 
 const filteredItems = computed(() => {
-  if (productCategoryId.value === null || productCategoryId.value === undefined) {
+  if (
+    productCategoryId.value === null ||
+    productCategoryId.value === undefined
+  ) {
     return items.value;
   }
 
@@ -134,12 +140,10 @@ onMounted(() => {
       <div>
         <h1 class="text-2xl font-bold text-surface-900 mb-1">Products</h1>
 
-        <p class="text-surface-500 text-sm">
-          The list here show all products
-        </p>
+        <p class="text-surface-500 text-sm">The list here show all products</p>
       </div>
 
-      <Button asChild v-slot="slotProps">
+      <Button asChild v-slot="slotProps" v-if="can('create_products')">
         <RouterLink :to="{ name: 'products-create' }" :class="slotProps.class">
           Add Product
         </RouterLink>
@@ -234,6 +238,7 @@ onMounted(() => {
                   name: 'products-edit',
                   params: { id: data.id },
                 }"
+                v-if="can('edit_products')"
               >
                 <Button
                   icon="pi pi-pencil"
@@ -250,6 +255,7 @@ onMounted(() => {
                 severity="danger"
                 class="w-9! h-9! border-surface-200! text-surface-400! hover:text-red-600! hover:border-red-600! hover:bg-red-50!"
                 @click="confirmDelete(data.id)"
+                v-if="can('delete_products')"
               />
             </div>
           </template>

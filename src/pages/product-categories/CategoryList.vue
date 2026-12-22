@@ -16,6 +16,9 @@ import {
   Select,
 } from "primevue";
 import { onMounted } from "vue";
+import { usePermission } from "@/composables/usePermission";
+
+const { can } = usePermission();
 
 const productCategoryStore = useProductCategoryStore();
 const { fetch, setLimit, setPage } = productCategoryStore;
@@ -87,7 +90,11 @@ onMounted(() => {
         </p>
       </div>
 
-      <Button asChild v-slot="slotProps">
+      <Button
+        asChild
+        v-slot="slotProps"
+        v-if="can('create_product_categories')"
+      >
         <RouterLink
           :to="{ name: 'product-categories-create' }"
           :class="slotProps.class"
@@ -148,6 +155,7 @@ onMounted(() => {
                   name: 'product-categories-edit',
                   params: { id: data.id },
                 }"
+                v-if="can('edit_product_categories')"
               >
                 <Button
                   icon="pi pi-pencil"
@@ -164,6 +172,7 @@ onMounted(() => {
                 severity="danger"
                 class="w-9! h-9! border-surface-200! text-surface-400! hover:text-red-600! hover:border-red-600! hover:bg-red-50!"
                 @click="confirmDelete(data.id)"
+                v-if="can('delete_product_categories')"
               />
             </div>
           </template>

@@ -19,6 +19,9 @@ import {
   useToast,
 } from "primevue";
 import { onMounted, ref } from "vue";
+import { usePermission } from "@/composables/usePermission";
+
+const { can } = usePermission();
 
 const toast = useToast();
 
@@ -585,6 +588,7 @@ onMounted(() => {
               class="w-full"
               :loading="checkoutLoading"
               @click="handleCheckout"
+              v-if="can('create_transactions')"
             />
             <Button
               label="Clear Cart"

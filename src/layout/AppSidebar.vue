@@ -2,7 +2,7 @@
 import router from "@/router";
 import { useAuthStore } from "@/stores/auth.store";
 import { Button, Dialog } from "primevue";
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { useRoute } from "vue-router";
 
 const authStore = useAuthStore();
@@ -23,11 +23,13 @@ const menuItems = ref([
     items: [
       {
         label: "Dashboard",
+        permission: "menu_dashboard",
         icon: "pi pi-th-large",
         to: "/",
       },
       {
         label: "POS",
+        permission: "menu_pos",
         icon: "pi pi-shopping-cart",
         to: "/pos",
       },
@@ -38,27 +40,43 @@ const menuItems = ref([
     items: [
       {
         label: "Product Categories",
+        permission: "menu_product_categories",
         icon: "pi pi-tags",
         to: "/product-categories",
       },
       {
         label: "Products",
+        permission: "menu_products",
         icon: "pi pi-box",
         to: "/products",
       },
       {
         label: "Customers",
+        permission: "menu_customers",
         icon: "pi pi-users",
         to: "/customers",
       },
       {
         label: "Transactions",
+        permission: "menu_transactions",
         icon: "pi pi-receipt",
         to: "/transactions",
       },
     ],
   },
 ]);
+
+const filteredMenuItems = computed(() => {
+  return menuItems.value
+    .map((section) => ({
+      ...section,
+      items: section.items.filter((item) => {
+        if (!item.permission) return true;
+        return authStore.hasPermission(item.permission);
+      }),
+    }))
+    .filter((section) => section.items.length > 0);
+});
 </script>
 
 <template>
@@ -77,7 +95,7 @@ const menuItems = ref([
 
     <!--menu-->
     <div class="flex-1 flex-col overflow-y-auto py-6 px-4 flex gap-6">
-      <div v-for="(section, i) in menuItems" :key="i">
+      <div v-for="(section, i) in filteredMenuItems" :key="i">
         <div
           class="text-sm font-medium text-surface-500 uppercase tracking-wider mb-2"
         >

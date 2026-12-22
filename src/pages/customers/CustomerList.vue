@@ -16,6 +16,9 @@ import {
   useToast,
 } from "primevue";
 import { onMounted } from "vue";
+import { usePermission } from "@/composables/usePermission";
+
+const { can } = usePermission();
 
 const customerStore = useCustomerStore();
 const { fetch, setLimit, setPage } = customerStore;
@@ -80,16 +83,11 @@ onMounted(() => {
       <div>
         <h1 class="text-2xl font-bold text-surface-900 mb-1">Customers</h1>
 
-        <p class="text-surface-500 text-sm">
-          The list here show all customers
-        </p>
+        <p class="text-surface-500 text-sm">The list here show all customers</p>
       </div>
 
-      <Button asChild v-slot="slotProps">
-        <RouterLink
-          :to="{ name: 'customers-create' }"
-          :class="slotProps.class"
-        >
+      <Button asChild v-slot="slotProps" v-if="can('create_customers')">
+        <RouterLink :to="{ name: 'customers-create' }" :class="slotProps.class">
           Add Customer
         </RouterLink>
       </Button>
@@ -143,6 +141,7 @@ onMounted(() => {
                   name: 'customers-edit',
                   params: { id: data.id },
                 }"
+                v-if="can('edit_customers')"
               >
                 <Button
                   icon="pi pi-pencil"
@@ -159,6 +158,7 @@ onMounted(() => {
                 severity="danger"
                 class="w-9! h-9! border-surface-200! text-surface-400! hover:text-red-600! hover:border-red-600! hover:bg-red-50!"
                 @click="confirmDelete(data.id)"
+                v-if="can('delete_customers')"
               />
             </div>
           </template>
